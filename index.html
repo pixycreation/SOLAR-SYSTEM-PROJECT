@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Solar System Explorer — A Journey Through Our Cosmic Neighbourhood</title>
+<meta name="description" content="An interactive Solar System Explorer for a school science project. Explore the Sun and all eight planets, discover accurate facts and test your knowledge with a 10-question quiz." />
+<meta name="theme-color" content="#04050c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='12' fill='%23ffb347'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='12' fill='none' stroke='%236ea8ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" />
+<link rel="stylesheet" href="assets/styles.css?v=5" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#solar-system">Skip to the interactive Solar System</a>
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula nebula--a" aria-hidden="true"></div>
+<div class="nebula nebula--b" aria-hidden="true"></div>
+<div class="nebula nebula--c" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav container">
+    <a class="brand" href="#home" aria-label="Solar System Explorer — back to top">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">SOLAR&nbsp;SYSTEM <em>EXPLORER</em></span>
+    </a>
+
+    <nav class="nav__panel" id="navPanel" aria-label="Main navigation">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#home">Home</a></li>
+        <li><a class="nav__link" href="#solar-system">Solar System</a></li>
+        <li><a class="nav__link" href="#planets">Explore Planets</a></li>
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#quiz">Quiz</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section class="hero" id="home">
+    <div class="hero__decor" aria-hidden="true">
+      <span class="hero__orbit hero__orbit--1"><i></i></span>
+      <span class="hero__orbit hero__orbit--2"><i></i></span>
+      <span class="hero__orbit hero__orbit--3"><i></i></span>
+      <span class="hero__glow"></span>
+    </div>
+
+    <div class="hero__inner container">
+      <p class="eyebrow reveal">School Science Project <span class="eyebrow__dot"></span> Astronomy</p>
+      <h1 class="hero__title reveal">EXPLORE THE<br /><span class="hero__title-accent">SOLAR SYSTEM</span></h1>
+      <p class="hero__subtitle reveal">A journey through our cosmic neighbourhood.</p>
+      <p class="hero__intro reveal">
+        Our Solar System is a family of worlds travelling together around a single star. One yellow Sun holds
+        eight planets, hundreds of moons, and countless asteroids and comets in its gravity. From the scorched
+        surface of Mercury to the icy winds of Neptune, every world has its own story — and you are about to
+        explore all of them.
+      </p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--primary" href="#solar-system">
+          <span>START EXPLORING</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#planets">Meet the planets</a>
+      </div>
+
+      <ul class="hero__stats reveal">
+        <li><strong>8</strong><span>planets orbiting one star</span></li>
+        <li><strong>4.6&nbsp;bn</strong><span>years since the Solar System formed</span></li>
+        <li><strong>1</strong><span>world known to host life</span></li>
+      </ul>
+    </div>
+
+    <a class="scroll-cue" href="#solar-system" aria-label="Scroll down to the interactive Solar System">
+      <span class="scroll-cue__label">Scroll to explore</span>
+      <span class="scroll-cue__line"><i></i></span>
+    </a>
+  </section>
+
+  <!-- ============ INTERACTIVE SOLAR SYSTEM ============ -->
+  <section class="section section--model" id="solar-system">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">01 <span class="eyebrow__dot"></span> The Main Event</p>
+        <h2 class="section-title">INTERACTIVE <span class="text-accent">SOLAR SYSTEM</span></h2>
+        <p class="section-lead">
+          The whole neighbourhood in one view. Every world is clickable, so you can travel from the Sun's
+          blazing surface to the edge of the planetary system in a single click.
+        </p>
+      </header>
+
+      <div class="model-bar reveal">
+        <p class="model-hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v6m8-6v6M5 9h14v5a7 7 0 0 1-14 0V9Zm7 12v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Click on a celestial body to explore it.</span>
+        </p>
+        <div class="model-actions">
+          <button class="btn btn--sm btn--ghost" id="fullscreenBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5m11-5v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Fullscreen</span>
+          </button>
+          <a class="btn btn--sm btn--ghost" id="openModelLink" href="#" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Open in new tab</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="screen reveal" id="screen">
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+
+        <div class="screen__inner">
+          <!-- The custom HTML model is injected here when a link is configured. -->
+          <div class="orrery-host" id="orreryHost">
+            <div class="orrery" id="orrery" role="group" aria-label="Interactive Solar System model. Use Tab to move between bodies and Enter to open one."></div>
+            <p class="scale-note" id="scaleNote">
+              Planet sizes and orbit spacing are enlarged so that every world stays visible — this view is
+              <strong>not to scale</strong>.
+            </p>
+          </div>
+
+          <div class="embed-host" id="embedHost" hidden>
+            <iframe
+              class="embed-frame"
+              id="modelFrame"
+              title="Interactive Solar System model"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              src="about:blank"></iframe>
+          </div>
+
+          <div class="fallback" id="embedFallback" hidden>
+            <p class="fallback__title">The embedded model could not load here.</p>
+            <p class="fallback__text">
+              Some browsers and networks block embedded pages. You can still open the full interactive model
+              in its own tab and use every one of its interactions there.
+            </p>
+            <a class="btn btn--primary btn--sm" id="fallbackLink" href="#" target="_blank" rel="noopener">Open the model in a new tab</a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="model-legend reveal">
+        <li><span class="legend-dot legend-dot--sun"></span> The Sun</li>
+        <li><span class="legend-dot legend-dot--rock"></span> Rocky planets</li>
+        <li><span class="legend-dot legend-dot--gas"></span> Gas &amp; ice giants</li>
+        <li class="model-legend__hint">Tip: hover to pause an orbit, then click a world.</li>
+      </ul>
+
+      <div class="model-worlds reveal" id="modelWorlds" role="group" aria-label="Open any world in the model"></div>
+    </div>
+  </section>
+
+  <!-- ============ PLANET EXPLORATION ============ -->
+  <section class="section section--planets" id="planets">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">02 <span class="eyebrow__dot"></span> World Atlas</p>
+        <h2 class="section-title">EXPLORE <span class="text-accent">EVERY WORLD</span></h2>
+        <p class="section-lead">
+          Choose a world to open its full profile: size, orbit, atmosphere, what it is made of, and the facts
+          that make it special.
+        </p>
+      </header>
+
+      <div class="planet-grid reveal" id="planetGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ DID YOU KNOW ============ -->
+  <section class="section section--know" id="did-you-know">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">03 <span class="eyebrow__dot"></span> Cosmic Curiosities</p>
+        <h2 class="section-title">DID YOU <span class="text-accent">KNOW?</span></h2>
+        <p class="section-lead">Seven questions that scientists love — and the science behind the answers.</p>
+      </header>
+
+      <div class="know-grid reveal">
+        <article class="know-card know-card--sun">
+          <span class="know-card__index">01</span>
+          <h3>Why is the Sun so important?</h3>
+          <p>
+            The Sun holds 99.86% of the Solar System's mass, so its gravity keeps every planet in orbit. It is
+            also the engine of almost all life on Earth: sunlight powers photosynthesis in plants, drives
+            weather and ocean currents, and keeps our planet warm enough for liquid water. Without it, Earth
+            would be a frozen, dark rock.
+          </p>
+        </article>
+
+        <article class="know-card know-card--venus">
+          <span class="know-card__index">02</span>
+          <h3>Why is Venus hotter than Mercury?</h3>
+          <p>
+            Distance is not the whole story — atmospheres matter. Mercury is closer to the Sun but has almost
+            no air, so its heat escapes at night. Venus is wrapped in a thick carbon-dioxide atmosphere with
+            clouds of sulphuric acid. It traps heat in a runaway greenhouse effect, keeping the surface near
+            465&nbsp;°C day and night.
+          </p>
+        </article>
+
+        <article class="know-card know-card--saturn">
+          <span class="know-card__index">03</span>
+          <h3>Why does Saturn have rings?</h3>
+          <p>
+            The rings are billions of pieces of water ice and rock, from grains of dust to boulders, all
+            orbiting together. They probably formed from the shattered remains of a moon or from material left
+            over when Saturn formed. Their gravity and the pull of nearby moons keep the pieces spread into
+            those bright, thin bands.
+          </p>
+        </article>
+
+        <article class="know-card know-card--mars">
+          <span class="know-card__index">04</span>
+          <h3>Why does Mars look red?</h3>
+          <p>
+            Mars is covered in iron-rich dust that has rusted. Iron oxide — the same substance that makes a
+            rusty nail orange — gives the planet its warm red colour. Winds lift that fine dust high into the
+            thin atmosphere, so even the Martian sky can glow a dusty butterscotch colour.
+          </p>
+        </article>
+
+        <article class="know-card know-card--jupiter">
+          <span class="know-card__index">05</span>
+          <h3>Why is Jupiter so massive?</h3>
+          <p>
+            Jupiter formed far from the Sun, where it was cold enough for ice to survive. That gave it a large
+            solid core to grow from, and its gravity then pulled in huge amounts of hydrogen and helium gas.
+            Jupiter is more than twice as massive as all the other planets combined — so massive that it
+            slightly wobbles the Sun.
+          </p>
+        </article>
+
+        <article class="know-card know-card--uranus">
+          <span class="know-card__index">06</span>
+          <h3>Why does Uranus rotate differently?</h3>
+          <p>
+            Uranus is tipped over by about 98°, so it rolls around the Sun on its side while the other planets
+            spin upright. The leading explanation is a colossal collision early in its history with an object
+            roughly the size of Earth, which knocked the young planet over. Its seasons last 21 years each.
+          </p>
+        </article>
+
+        <article class="know-card know-card--neptune">
+          <span class="know-card__index">07</span>
+          <h3>Why does Neptune have such strong winds?</h3>
+          <p>
+            Neptune's winds reach about 2,100&nbsp;km/h, the fastest in the Solar System, even though it is
+            billions of kilometres from the Sun. Heat rising from the planet's interior and its fast rotation
+            drive those storms, and with no solid surface to slow them down, the winds can race all the way
+            around the world.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section section--about" id="about">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">04 <span class="eyebrow__dot"></span> About</p>
+        <h2 class="section-title">ABOUT <span class="text-accent">THE PROJECT</span></h2>
+      </header>
+
+      <div class="about">
+        <div class="about__main reveal">
+          <h3 class="about__title">Solar System Explorer</h3>
+          <p>
+            This project is designed to help students learn about the Solar System through an interactive and
+            visually engaging experience. Instead of learning only from textbooks, users can explore planets,
+            discover scientific facts and test their knowledge.
+          </p>
+          <p>
+            Every profile in this site is built from published astronomy data from space agencies such as NASA
+            and ESA. Sizes, distances and temperatures are rounded so they are easy to remember, while still
+            being scientifically accurate.
+          </p>
+
+          <h4 class="about__subtitle">Learning objectives</h4>
+          <ul class="tick-list">
+            <li>Identify the Sun and the eight planets in the correct order from the Sun.</li>
+            <li>Compare worlds using measurable data: diameter, distance, day length, year length and temperature.</li>
+            <li>Explain how atmosphere and distance from the Sun shape a planet's climate.</li>
+            <li>Describe why Earth is able to support life, and how other worlds differ.</li>
+            <li>Recognise that most diagrams of the Solar System are not drawn to scale.</li>
+          </ul>
+
+          <h4 class="about__subtitle">Conclusion</h4>
+          <p>
+            The Solar System is an enormous place made of a few simple ingredients — rock, gas, ice and one
+            extraordinary star. By comparing these worlds side by side, we can see how special Earth is, and how
+            much there still is to discover beyond it.
+          </p>
+        </div>
+
+        <aside class="about__facts reveal">
+          <div class="fact-panel">
+            <p class="fact-panel__label">Project data</p>
+            <ul class="fact-list">
+              <li><span>Worlds covered</span><strong>9</strong></li>
+              <li><span>Facts in the atlas</span><strong>36</strong></li>
+              <li><span>Quiz questions</span><strong>10</strong></li>
+              <li><span>Age of the Solar System</span><strong>4.6 bn yrs</strong></li>
+            </ul>
+          </div>
+          <div class="fact-panel fact-panel--quote">
+            <p>
+              “Somewhere, something incredible is waiting to be known.”
+            </p>
+            <span>— Carl Sagan</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="section section--quiz" id="quiz">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">05 <span class="eyebrow__dot"></span> Test Yourself</p>
+        <h2 class="section-title">SOLAR SYSTEM <span class="text-accent">QUIZ</span></h2>
+        <p class="section-lead">
+          Ten questions, four options each. Pick an answer to see instantly whether you got it right, then keep
+          going to the end for your score.
+        </p>
+      </header>
+
+      <div class="quiz reveal" id="quizApp">
+        <div class="quiz__shell">
+          <div class="quiz__top">
+            <p class="quiz__progress-label" id="quizProgressLabel">Question 1 of 10</p>
+            <p class="quiz__score-live" id="quizScoreLive">Score: 0</p>
+          </div>
+          <div class="quiz__bar" role="progressbar" aria-labelledby="quizProgressLabel" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="quizBar">
+            <i id="quizBarFill"></i>
+          </div>
+          <div id="quizStage"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer__stars" aria-hidden="true"></div>
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="#home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">SOLAR&nbsp;SYSTEM <em>EXPLORER</em></span>
+      </a>
+      <p class="footer__tagline">Created for a School Science Project</p>
+      <p class="footer__note">
+        Built to be shown on a classroom projector, a laptop or a phone. Planet data follows published NASA and
+        ESA figures.
+      </p>
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer navigation">
+      <p class="footer__heading">Explore</p>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#solar-system">Solar System</a></li>
+        <li><a href="#planets">Explore Planets</a></li>
+        <li><a href="#did-you-know">Did You Know?</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__worlds">
+      <p class="footer__heading">Worlds</p>
+      <ul id="footerWorlds"></ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>Solar System Explorer — a student astronomy project.</p>
+    <p class="footer__credit">Not to scale · Data: NASA / ESA public information</p>
+  </div>
+</footer>
+
+<!-- ============ PLANET DETAIL EXPERIENCE ============ -->
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+  <div class="detail__scrim" data-close="true"></div>
+  <div class="detail__panel" role="document">
+    <div class="detail__topbar">
+      <button class="icon-btn" id="detailBack" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Solar System</span>
+      </button>
+
+      <label class="detail__jump">
+        <span>Jump to</span>
+        <select id="detailSelect"></select>
+      </label>
+
+      <button class="icon-btn icon-btn--square" id="detailClose" type="button" aria-label="Close the planet panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="detail__scroll" id="detailScroll">
+      <div class="detail__hero">
+        <div class="detail__visual"><div class="detail__halo" aria-hidden="true"></div><div id="detailVisual"></div></div>
+        <div class="detail__headline">
+          <p class="eyebrow" id="detailType"></p>
+          <h2 id="detailTitle">EARTH</h2>
+          <p class="detail__tagline" id="detailTagline"></p>
+          <div id="detailIntro"></div>
+          <ul class="chip-row" id="detailChips"></ul>
+        </div>
+      </div>
+
+      <dl class="stat-grid" id="detailStats"></dl>
+
+      <div class="detail__cols">
+        <article class="info-block">
+          <h3><span class="info-block__dot info-block__dot--blue"></span>Atmosphere</h3>
+          <p id="detailAtmosphere"></p>
+        </article>
+        <article class="info-block">
+          <h3><span class="info-block__dot info-block__dot--violet"></span>Composition</h3>
+          <p id="detailComposition"></p>
+        </article>
+        <article class="info-block">
+          <h3><span class="info-block__dot info-block__dot--amber"></span>Unique characteristics</h3>
+          <ul class="unique-list" id="detailUnique"></ul>
+        </article>
+      </div>
+
+      <section class="facts">
+        <h3 class="facts__title">Fascinating facts</h3>
+        <ol class="facts__list" id="detailFacts"></ol>
+      </section>
+
+      <div class="detail__nav">
+        <button class="btn btn--ghost btn--nav" id="prevPlanet" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="prevPlanetLabel">Previous</span>
+        </button>
+        <button class="btn btn--primary btn--sm" id="backToSystem" type="button">Back to Solar System</button>
+        <button class="btn btn--ghost btn--nav" id="nextPlanet" type="button">
+          <span id="nextPlanetLabel">Next</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <div class="noscript">
+    <p>This interactive Solar System needs JavaScript to run. Please enable JavaScript in your browser, then
+    reload the page to explore the planets and take the quiz.</p>
+  </div>
+</noscript>
+
+<script src="assets/data.js?v=5" defer></script>
+<script src="assets/app.js?v=5" defer></script>
+</body>
+</html>
